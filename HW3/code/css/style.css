@@ -1,0 +1,9 @@
+body { font-family: system-ui, sans-serif; max-width: 60rem; margin: 0 auto; padding: 1rem; }
+header { display: flex; justify-content: space-between; align-items: center; }
+form { display: flex; flex-direction: column; gap: 0.5rem; max-width: 22rem; margin-bottom: 2rem; }
+[hidden] { display: none !important; }
+
+.message { padding: 0.5rem 0.75rem; border-radius: 4px; margin: 0; }
+.message.error { background: #fde8e8; color: #9b1c1c; }
+.message.success { background: #e3f6e8; color: #14612b; }
+.message.info { background: #e6eefb; color: #1e429f; }

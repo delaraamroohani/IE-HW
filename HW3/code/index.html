@@ -14,12 +14,38 @@
 
   <main>
     <section id="auth-view">
-      <!-- register and login forms -->
+      <form id="register-form" novalidate>
+        <h2>Register</h2>
+        <label for="reg-username">Username</label>
+        <input id="reg-username" name="username" type="text"
+               autocomplete="username" required minlength="3" maxlength="32"
+               pattern="[a-zA-Z0-9_]+">
+
+        <label for="reg-password">Password</label>
+        <input id="reg-password" name="password" type="password"
+               autocomplete="new-password" required minlength="8" maxlength="64">
+
+        <button type="submit">Create account</button>
+        <p id="register-message" class="message" hidden></p>
+      </form>
+
+      <form id="login-form" novalidate>
+        <h2>Log in</h2>
+        <label for="login-username">Username</label>
+        <input id="login-username" name="username" type="text"
+               autocomplete="username" required>
+
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password"
+               autocomplete="current-password" required>
+
+        <button type="submit">Log in</button>
+        <p id="login-message" class="message" hidden></p>
+      </form>
     </section>
 
     <section id="dashboard-view" hidden>
-      <!-- URLs, statistics, alerts -->
-      <button id="test-btn">Test: GET /urls</button>
+      <p>Logged in. URLs coming next.</p>
     </section>
   </main>
 

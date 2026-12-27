@@ -1,5 +1,6 @@
-import { apiRequest, setUnauthorizedHandler } from "./api.js";
+import { setUnauthorizedHandler } from "./api.js";
 import { getToken, clearToken } from "./session.js";
+import { initAuth } from "./auth.js";
 
 const authView = document.getElementById("auth-view");
 const dashboardView = document.getElementById("dashboard-view");
@@ -18,19 +19,11 @@ function showDashboard() {
 }
 
 setUnauthorizedHandler(showLogin);
+initAuth({ onLoggedIn: showDashboard });
 
 logoutBtn.addEventListener("click", () => {
   clearToken();
   showLogin();
-});
-
-// For debugging
-document.getElementById("test-btn").addEventListener("click", async () => {
-  try {
-    console.log(await apiRequest("/urls"));
-  } catch (err) {
-    console.log(err.status, err.code, err.message);
-  }
 });
 
 getToken() ? showDashboard() : showLogin();
