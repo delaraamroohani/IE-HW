@@ -14,3 +14,22 @@ export function validatePassword(password) {
   }
   return null;
 }
+
+export function validateUrl(value) {
+  if (!/^https?:\/\//.test(value)) return "URL must start with http:// or https://.";
+  if (value.length > 2048) return "URL must be at most 2048 characters.";
+  return null;
+}
+
+// Shared helper: check string is a whole number in range.
+function validateIntInRange(raw, min, max, label) {
+  if (raw.trim() === "" || !Number.isInteger(Number(raw))) {
+    return `${label} must be a whole number.`;
+  }
+  const n = Number(raw);
+  if (n < min || n > max) return `${label} must be between ${min} and ${max}.`;
+  return null;
+}
+
+export const validateInterval = (raw) => validateIntInRange(raw, 30, 300, "Interval");
+export const validateThreshold = (raw) => validateIntInRange(raw, 0, 100, "Failure threshold");
