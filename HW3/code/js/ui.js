@@ -3,6 +3,7 @@
 export function showMessage(el, text, type = "info") {
   el.textContent = text;
   el.className = `message ${type}`;
+  el.setAttribute("role", type === "error" ? "alert" : "status");
   el.hidden = false;
 }
 

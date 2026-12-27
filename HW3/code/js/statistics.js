@@ -69,4 +69,11 @@ export function initStatistics(selector) {
       showMessage(msg, statsErrorText(err), "error");
     }
   });
+
+  return {
+    reset() {
+      result.hidden = true;
+      clearMessage(msg);
+    },
+  };
 }

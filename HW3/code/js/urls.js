@@ -176,5 +176,17 @@ export function initUrls({ onChange = () => {} } = {}) {
     editing = null;
   });
 
-  return { load, getUrls: () => urls };
+    function reset() {
+    urls = [];
+    editing = null;
+    list.replaceChildren();
+    editForm.hidden = true;
+    addForm.reset(); // goes back to the default values in the HTML
+    clearMessage(listMsg);
+    clearMessage(addMsg);
+    clearMessage(editMsg);
+    onChange([]); // empties the shared dropdown too
+  }
+
+  return { load, reset, getUrls: () => urls };
 }

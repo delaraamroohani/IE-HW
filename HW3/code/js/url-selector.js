@@ -30,5 +30,9 @@ export function initUrlSelector() {
     return select.value ? Number(select.value) : null;
   }
 
-  return { setUrls, getSelectedId };
+  function onSelect(handler) {
+    select.addEventListener("change", handler);
+  }
+
+  return { setUrls, getSelectedId, onSelect };
 }

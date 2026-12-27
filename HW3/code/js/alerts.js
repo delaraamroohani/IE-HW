@@ -44,4 +44,10 @@ export function initAlerts(selector) {
       showMessage(msg, alertsErrorText(err), "error");
     }
   });
+    return {
+    reset() {
+      list.replaceChildren();
+      clearMessage(msg);
+    },
+  };
 }
