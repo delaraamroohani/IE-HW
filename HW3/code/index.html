@@ -45,7 +45,40 @@
     </section>
 
     <section id="dashboard-view" hidden>
-      <p>Logged in. URLs coming next.</p>
+      <section>
+        <div class="section-head">
+          <h2>Monitored URLs</h2>
+          <button id="refresh-btn" type="button">Refresh</button>
+        </div>
+        <p id="urls-message" class="message" hidden></p>
+        <ul id="urls-list" class="url-list"></ul>
+      </section>
+
+      <form id="add-url-form" novalidate>
+        <h2>Add URL</h2>
+        <label for="add-url">URL</label>
+        <input id="add-url" name="url" type="text" placeholder="https://example.com" required>
+        <label for="add-interval">Check interval (seconds, 30-300)</label>
+        <input id="add-interval" name="interval" type="number" value="30" min="30" max="300" step="1" required>
+        <label for="add-threshold">Failure threshold (0-100)</label>
+        <input id="add-threshold" name="threshold" type="number" value="3" min="0" max="100" step="1" required>
+        <button type="submit">Add URL</button>
+        <p id="add-url-message" class="message" hidden></p>
+      </form>
+
+      <form id="edit-url-form" novalidate hidden>
+        <h2>Edit settings</h2>
+        <p id="edit-target"></p>
+        <label for="edit-interval">Check interval (seconds, 30-300)</label>
+        <input id="edit-interval" name="interval" type="number" min="30" max="300" step="1" required>
+        <label for="edit-threshold">Failure threshold (0-100)</label>
+        <input id="edit-threshold" name="threshold" type="number" min="0" max="100" step="1" required>
+        <div class="button-row">
+          <button type="submit">Save changes</button>
+          <button type="button" id="edit-cancel">Cancel</button>
+        </div>
+        <p id="edit-url-message" class="message" hidden></p>
+      </form>
     </section>
   </main>
 
