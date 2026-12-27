@@ -27,3 +27,22 @@ form { display: flex; flex-direction: column; gap: 0.5rem; max-width: 22rem; mar
 .status-down .badge { background: #fde8e8; color: #9b1c1c; }
 .status-pending { border-left-color: #c78a00; }
 .status-pending .badge { background: #fff4d6; color: #7a5200; }
+
+button { font: inherit; padding: 0.4rem 0.9rem; border: 1px solid #1e429f; border-radius: 4px;
+  background: #1e429f; color: #fff; cursor: pointer; }
+button:hover:not(:disabled) { background: #16337d; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+button[type=button]:not(#refresh-btn) { background: #fff; color: #1e429f; }
+input, select { font: inherit; padding: 0.35rem 0.5rem; border: 1px solid #999; border-radius: 4px; }
+
+#details { margin-top: 2rem; }
+#details > select { width: 100%; max-width: 30rem; display: block; margin-bottom: 1rem; }
+
+.stats-numbers { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 0.5rem 0 1rem; }
+.stats-numbers dt { color: #555; }
+.stats-numbers dd { margin: 0; font-size: 1.5rem; font-weight: 700; }
+
+.bar { display: flex; height: 1.5rem; background: #e5e7eb; border-radius: 4px; overflow: hidden; }
+.bar-success { background: #1a9d46; }
+.bar-failed { background: #d12c2c; }
+.legend { color: #444; }

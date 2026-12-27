@@ -2,12 +2,16 @@ import { setUnauthorizedHandler } from "./api.js";
 import { getToken, clearToken } from "./session.js";
 import { initAuth } from "./auth.js";
 import { initUrls } from "./urls.js";
+import { initUrlSelector } from "./url-selector.js";
+import { initStatistics } from "./statistics.js";
 
 const authView = document.getElementById("auth-view");
 const dashboardView = document.getElementById("dashboard-view");
 const logoutBtn = document.getElementById("logout-btn");
 
-const urlsModule = initUrls();
+const selector = initUrlSelector();
+const urlsModule = initUrls({ onChange: selector.setUrls });
+initStatistics(selector);
 
 function showLogin() {
   authView.hidden = false;

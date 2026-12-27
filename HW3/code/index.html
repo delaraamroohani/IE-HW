@@ -80,6 +80,35 @@
         <p id="edit-url-message" class="message" hidden></p>
       </form>
     </section>
+
+    <section id="details">
+      <h2>URL details</h2>
+      <label for="detail-url">Choose a URL</label>
+      <select id="detail-url"></select>
+
+      <form id="stats-form" novalidate>
+        <h3>Daily statistics</h3>
+        <label for="stats-date">Date (a day in UTC)</label>
+        <input id="stats-date" name="date" type="date" required>
+        <button type="submit">Show statistics</button>
+        <p id="stats-message" class="message" hidden></p>
+      </form>
+
+      <div id="stats-result" hidden>
+        <h4 id="stats-title"></h4>
+        <dl class="stats-numbers">
+          <div><dt>Total checks</dt><dd id="stats-total"></dd></div>
+          <div><dt>Successful</dt><dd id="stats-success"></dd></div>
+          <div><dt>Failed</dt><dd id="stats-failed"></dd></div>
+        </dl>
+        <div id="stats-bar" class="bar" role="img">
+          <div id="bar-success" class="bar-part bar-success"></div>
+          <div id="bar-failed" class="bar-part bar-failed"></div>
+        </div>
+        <p id="stats-legend" class="legend"></p>
+      </div>
+
+    </section>
   </main>
 
   <script type="module" src="js/app.js"></script>
