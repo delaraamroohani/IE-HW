@@ -25,7 +25,7 @@ function createDetail(label, value) {
   return wrapper;
 }
 
-export function initUrls() {
+export function initUrls({ onChange = () => {} } = {}) {
   const list = document.getElementById("urls-list");
   const listMsg = document.getElementById("urls-message");
   const refreshBtn = document.getElementById("refresh-btn");
@@ -41,6 +41,7 @@ export function initUrls() {
   let editing = null; // the URL object currently being edited
 
   function render() {
+    onChange(urls);
     list.replaceChildren();
     if (urls.length === 0) {
       const empty = document.createElement("li");
