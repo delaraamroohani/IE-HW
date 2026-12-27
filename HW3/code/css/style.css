@@ -46,3 +46,9 @@ input, select { font: inherit; padding: 0.35rem 0.5rem; border: 1px solid #999; 
 .bar-success { background: #1a9d46; }
 .bar-failed { background: #d12c2c; }
 .legend { color: #444; }
+
+#alerts-section { margin-top: 2rem; }
+.alerts-list { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+.alert-item { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem;
+  padding: 0.6rem 0.75rem; border: 1px solid #f0b4b4; border-left: 6px solid #d12c2c;
+  border-radius: 4px; background: #fff5f5; }
